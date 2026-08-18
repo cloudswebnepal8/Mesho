@@ -1,0 +1,120 @@
+
+// Meesho Brand Theme Variables
+$meesho-primary: #550248;   
+$meesho-secondary: #f43397;     
+$meesho-bg-light: #fde6f3;      
+$card-bg: #ffffff;
+$text-primary: #242529;
+$text-secondary: #666666;
+$border-color: #e0e0e0;
+$focus-ring: rgba(85, 2, 72, 0.15);
+
+// Page Wrapper
+.signin {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $meesho-bg-light;
+  background: linear-gradient(135deg, #fde6f3 0%, #f9f9f9 100%);
+  padding: 1.5rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  &-container {
+    width: 100%;
+    max-width: 400px;
+    background: $card-bg;
+    border-radius: 8px;
+    border: 1px solid rgba(85, 2, 72, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+}
+
+// Form Elements
+.signin-form {
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  .form-header {
+    text-align: center;
+    margin-bottom: 0.5rem;
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: $meesho-primary;
+      margin-bottom: 0.35rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: $text-secondary;
+    }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: $text-primary;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      font-size: 0.95rem;
+      border: 1px solid $border-color;
+      border-radius: 4px;
+      outline: none;
+      transition: all 0.2s ease-in-out;
+      background-color: #fafafa;
+
+      &::placeholder {
+        color: #9e9e9e;
+      }
+
+      &:focus {
+        background-color: #ffffff;
+        border-color: $meesho-primary;
+        box-shadow: 0 0 0 3px $focus-ring;
+      }
+    }
+  }
+
+  button {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: $meesho-primary;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: background-color 0.2s ease-in-out, transform 0.1s ease;
+
+    &:hover {
+      background-color: lighten($meesho-primary, 6%);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  .form-footer {
+display: flex;
+justify-content: center;
+gap: 10px;
+   
+  }
+}

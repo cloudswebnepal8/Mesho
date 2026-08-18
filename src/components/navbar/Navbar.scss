@@ -1,0 +1,421 @@
+// // 1. Design System Variables
+// $color-primary: #9F226E;      // Official Meesho Purple
+// $color-text-main: #333333;     // Dark gray for links
+// $color-text-muted: #757575;    // Lighter gray for input text/placeholders
+// $color-border-light: #e0e0e0;  // Subtle horizontal border color
+// $color-border-dark: #cccccc;   // Stronger gray for inputs and vertical lines
+// $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+// // 2. Global Navbar Wrapper
+// .nav-container {
+//   position: fixed;
+//   top: 0;
+//   left: 0;
+//   right: 0;
+//   z-index: 1000;
+//   background-color: #ffffff;
+//   font-family: $font-family;
+//   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+//   // 3. Top Section (Logo, Search Bar, Quick Links)
+//   .top {
+//     display: flex;
+//     justify-content: space-between;
+//     align-items: center;
+//     max-width: 1200px;
+//     margin: 0 auto;
+//     padding: 0.75rem 2rem;
+//     gap: 2rem;
+
+//     .left {
+//       display: flex;
+//       align-items: center;
+//       gap: 2rem;
+//       flex: 1;
+
+//       h1 {
+//         font-size: 2.25rem;
+//         font-weight: 800;
+//         color: $color-primary;
+//         margin: 0;
+//         letter-spacing: -1px;
+//         cursor: pointer;
+//       }
+
+//       .search {
+//         flex: 1;
+//         max-width: 400px;
+
+//         .searchInput {
+//           display: flex;
+//           align-items: center;
+//           border: 1px solid $color-border-dark;
+//           border-radius: 4px;
+//           padding: 0.5rem 0.75rem;
+//           background-color: #ffffff;
+//           gap: 0.5rem;
+
+//           img {
+//             width: 18px;
+//             height: 18px;
+//             opacity: 0.5;
+//           }
+
+//           input {
+//             border: none;
+//             outline: none;
+//             width: 100%;
+//             font-size: 0.9rem;
+//             color: $color-text-main;
+
+//             &::placeholder {
+//               color: $color-text-muted;
+//             }
+//           }
+//         }
+//       }
+//     }
+
+//     .right {
+//       display: flex;
+//       align-items: center;
+//       gap: 1rem;
+
+//       span {
+//         font-size: 0.85rem;
+//         font-weight: 500;
+//         color: $color-text-main;
+//         cursor: pointer;
+//         padding: 0.25rem 0.5rem;
+//         white-space: nowrap;
+
+//         &:hover {
+//           color: $color-primary;
+//         }
+
+//         // Simulating the vertical border dividers matching the image
+//         &:not(:last-child):not(:nth-last-child(2)) {
+//           border-right: 1px solid $color-border-dark;
+//           padding-right: 1rem;
+//         }
+//       }
+
+//       // Quick styling overrides for the Profile and Cart items
+//       // (Makes them mimic stacked behavior if icons are later appended)
+//       span:nth-last-child(2),
+//       span:last-child {
+//         display: inline-flex;
+//         flex-direction: column;
+//         align-items: center;
+//         font-size: 0.8rem;
+//         padding-left: 0.5rem;
+//       }
+//     }
+//   }
+
+//   // 4. Horizontal Separator Line
+//   hr {
+//     border: 0;
+//     border-top: 1px solid $color-border-light;
+//     margin: 0;
+//     width: 100%;
+//   }
+
+//   // 5. Bottom Section (Category Menu)
+//   .bottom {
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     max-width: 1200px;
+//     margin: 0 auto;
+//     padding: 0.75rem 2rem;
+//     gap: 3.5rem;
+
+//     span {
+//       font-size: 0.95rem;
+//       font-weight: 500;
+//       color: $color-text-main;
+//       cursor: pointer;
+//       position: relative;
+//       padding-bottom: 0.75rem;
+//       margin-bottom: -0.75rem;
+//       border-bottom: 2px solid transparent;
+//       transition: all 0.15s ease-in-out;
+
+//       &:hover {
+//         color: $color-primary;
+//         border-bottom-color: $color-primary;
+//       }
+
+//       // Adds the fine vertical borders between categories seen in your image
+//       &:not(:last-child)::after {
+//         content: "";
+//         position: absolute;
+//         right: -1.75rem;
+//         top: 15%;
+//         height: 70%;
+//         width: 1px;
+//         background-color: $color-border-light;
+//       }
+//     }
+//   }
+// }
+
+
+// 1. Design System Variables
+$color-primary: #9F226E;      // Official Meesho Purple
+$color-text-main: #333333;     // Dark gray for links
+$color-text-muted: #757575;    // Lighter gray for input text/placeholders
+$color-border-light: #e0e0e0;  // Subtle horizontal border color
+$color-border-dark: #cccccc;   // Stronger gray for inputs and vertical lines
+$font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+// 2. Global Navbar Wrapper
+.nav-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: #ffffff;
+  font-family: $font-family;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+  // 3. Top Section (Logo, Search Bar, Quick Links)
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.75rem 2rem;
+    gap: 2rem;
+
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex: 1;
+
+      h1 {
+        font-size: 2.25rem;
+        font-weight: 800;
+        color: $color-primary;
+        margin: 0;
+        letter-spacing: -1px;
+        cursor: pointer;
+      }
+
+      .search {
+        flex: 1;
+        max-width: 400px;
+
+        .searchInput {
+          display: flex;
+          align-items: center;
+          border: 1px solid $color-border-dark;
+          border-radius: 4px;
+          padding: 0.5rem 0.75rem;
+          background-color: #ffffff;
+          gap: 0.5rem;
+
+          img {
+            width: 18px;
+            height: 18px;
+            opacity: 0.5;
+          }
+
+          input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 0.9rem;
+            color: $color-text-main;
+
+            &::placeholder {
+              color: $color-text-muted;
+            }
+          }
+        }
+      }
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+
+      > span {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: $color-text-main;
+        cursor: pointer;
+        padding: 0.25rem 0.5rem;
+        white-space: nowrap;
+
+        &:hover {
+          color: $color-primary;
+        }
+
+        // Simulating the vertical border dividers matching the image
+        &:not(:last-child):not(:nth-last-child(2)) {
+          border-right: 1px solid $color-border-dark;
+          padding-right: 1rem;
+        }
+      }
+
+      // Profile Container & Dropdown Styling
+      .profile-container {
+        position: relative;
+        display: inline-block;
+
+        > span {
+          font-size: 0.85rem;
+          font-weight: 500;
+          color: $color-text-main;
+          cursor: pointer;
+          padding: 0.25rem 0.5rem;
+          white-space: nowrap;
+          border-right: 1px solid $color-border-dark;
+          padding-right: 1rem;
+
+          &:hover {
+            color: $color-primary;
+          }
+        }
+
+        .profile-dropdown {
+          position: absolute;
+          top: 40px;
+          right: -20px;
+          width: 260px;
+          background-color: #ffffff;
+          box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
+          border-radius: 8px;
+          padding: 20px;
+          z-index: 100;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+
+          h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: $color-text-main;
+            margin: 0;
+          }
+
+          p {
+            font-size: 13px;
+            color: $color-text-muted;
+            margin: 0;
+          }
+
+          .signup-btn {
+            background-color: $color-primary;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            transition: background-color 0.2s ease;
+
+            &:hover {
+              background-color: darken($color-primary, 8%);
+            }
+          }
+
+          hr {
+            border: 0;
+            border-top: 1px solid $color-border-light;
+            margin: 4px 0;
+            width: 100%;
+          }
+
+          .my-orders {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            color: $color-text-main;
+            cursor: pointer;
+            padding: 4px 0;
+
+            svg {
+              font-size: 20px;
+              color: $color-text-main;
+            }
+
+            &:hover {
+              color: $color-primary;
+              svg {
+                color: $color-primary;
+              }
+            }
+          }
+        }
+      }
+
+      // Quick styling overrides for the Cart item
+      span:last-child {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 0.8rem;
+        padding-left: 0.5rem;
+      }
+    }
+  }
+
+  // 4. Horizontal Separator Line
+  hr {
+    border: 0;
+    border-top: 1px solid $color-border-light;
+    margin: 0;
+    width: 100%;
+  }
+
+  // 5. Bottom Section (Category Menu)
+  .bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.75rem 2rem;
+    gap: 3.5rem;
+
+    span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: $color-text-main;
+      cursor: pointer;
+      position: relative;
+      padding-bottom: 0.75rem;
+      margin-bottom: -0.75rem;
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s ease-in-out;
+
+      &:hover {
+        color: $color-primary;
+        border-bottom-color: $color-primary;
+      }
+
+      // Adds the fine vertical borders between categories seen in your image
+      &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: -1.75rem;
+        top: 15%;
+        height: 70%;
+        width: 1px;
+        background-color: $color-border-light;
+      }
+    }
+  }
+}

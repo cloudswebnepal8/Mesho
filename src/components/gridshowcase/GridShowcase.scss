@@ -1,0 +1,83 @@
+// Variables
+$gap-size: 16px;
+$card-radius: 8px;
+$bg-dark: #000000;
+$text-white: #ffffff;
+
+.grid-showcase-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+
+  .showcase-grid {
+    display: grid;
+    gap: $gap-size;
+    grid-template-columns: 1fr;
+
+    // Responsive Desktop Layout
+    @media (min-width: 900px) {
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: repeat(2, 220px);
+    }
+
+    .grid-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: $card-radius;
+      background-color: #f3f4f6;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        transition: transform 0.3s ease;
+      }
+
+      &:hover img {
+        transform: scale(1.03);
+      }
+    }
+
+    // Large Left Card spans both rows on desktop
+    .large-banner {
+      min-height: 250px;
+
+      @media (min-width: 900px) {
+        grid-row: span 2;
+        min-height: auto;
+      }
+    }
+
+    .medium-card {
+      min-height: 200px;
+
+      @media (min-width: 900px) {
+        min-height: auto;
+      }
+    }
+  }
+
+  // Bottom Black Banner Button
+  .shop-category-bar {
+    margin-top: 32px;
+    background-color: $bg-dark;
+    color: $text-white;
+    text-align: center;
+    padding: 12px;
+    border-radius: 4px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}

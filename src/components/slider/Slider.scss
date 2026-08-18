@@ -1,0 +1,65 @@
+/* components/Slider.scss */
+.slider-container {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+
+  .arrow {
+    width: 36px;
+    height: 36px;
+    background-color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    cursor: pointer;
+    opacity: 0.8;
+    z-index: 2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    color: #0080ff;
+    font-weight: bold;
+    user-select: none;
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &.left {
+      left: 10px;
+    }
+
+    &.right {
+      right: 10px;
+    }
+  }
+
+  .wrapper {
+    height: 100%;
+    display: flex;
+    transition: all 0.5s ease;
+
+    .slide {
+      width: 100vw;
+      height: 100%;
+      display: flex;
+      align-items: center;
+
+      .img-container {
+        width: 100%;
+        height: 100%;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+// Variables
+$bg-left: #eef0f3;
+$bg-pink: #f896b3;
+$text-dark: #1e1e24;
+$text-muted: #55555e;
+$button-black: #111111;
+$button-hover: #333333;
+.hero-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 80vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+  
+  @media (min-width: 768px) {
+    flex-direction: row;
+  }
+
+  // Left Section
+  .hero-left {
+    flex: 1;
+    background-color: $bg-left;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 3rem 2rem 5rem 3rem;
+    background-color: antiquewhite;
+    // background: url("./img/shoppingvideo.mp4");
+    @media (min-width: 1024px) {
+      padding: 5rem 4rem 5rem 6rem;
+    }
+
+    .text-wrapper {
+      max-width: 450px;
+      .title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: $text-dark;
+        margin-bottom: 0.75rem;
+        line-height: 1.2;
+
+        @media (min-width: 768px) {
+          font-size: 2.75rem;
+        }
+      }
+
+      .subtitle {
+        font-size: 0.95rem;
+        color: $text-muted;
+        margin-bottom: 1.75rem;
+        line-height: 1.5;
+
+        @media (min-width: 768px) {
+          font-size: 1.1rem;
+        }
+      }
+
+      .shop-btn {
+        background-color: $button-black;
+        color: #ffffff;
+        font-size: 0.875rem;
+        font-weight: 600;
+        padding: 0.75rem 1.75rem;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.1s ease;
+
+        &:hover {
+          background-color: $button-hover;
+        }
+
+        &:active {
+          transform: scale(0.98);
+        }
+      }
+    }
+  }
+
+  // Right Section
+  .hero-right {
+    flex: 1;
+    background-color: $bg-pink;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      min-height: 350px;
+
+      @media (min-width: 768px) {
+        min-height: auto;
+      }
+    }
+  }
+  // Bottom Bar
+
+  .bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: $button-black;
+    color: #ffffff;
+    text-align: center;
+    padding: 1rem 1rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    z-index: 10;
+  }
+}
